@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduccion | Wiki IA UPTPC</title>
+  <meta name="description" content="Marco conceptual del taller de Transformacion Digital Empresarial mediante Inteligencia Artificial." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="#">Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas de pan -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Introduccion</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Layout principal con sidebar -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> En esta pagina
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#que-es">#1 Que es este taller</a>
+              <a class="nav-link link-secondary" href="#objetivos">#2 Objetivos</a>
+              <a class="nav-link link-secondary" href="#alcance">#3 Alcance metodologico</a>
+              <a class="nav-link link-secondary" href="#audiencia">#4 Audiencia</a>
+              <a class="nav-link link-secondary" href="#estructura">#5 Estructura de la wiki</a>
+              <a class="nav-link link-secondary" href="#glosario">#6 Glosario rapido</a>
+              <a class="nav-link link-secondary" href="#siguiente">#7 Siguiente paso</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body">
+              <h6 class="fw-bold">¿Sabias que?</h6>
+              <p class="small text-secondary mb-0">El 80% de las tareas documentales de una Pyme se pueden automatizar con un solo modelo de IA bien configurado.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido principal -->
+      <main class="col-lg-9">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="bg-primary bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center" style="width:64px;height:64px;">
+            <i class="bi bi-book-half text-primary fs-2"></i>
+          </div>
+          <div>
+            <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">Introduccion al Taller</h1>
+            <p class="text-secondary mb-0">Marco conceptual, objetivos y guia de navegacion.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-primary d-flex align-items-start gap-2" role="alert">
+          <i class="bi bi-info-circle-fill fs-5"></i>
+          <div>Este taller fue creado en la <strong>Unidad de Ciencia y Tecnologia de la UPTPC</strong> por <strong>Jose Herrera</strong>. Su proposito es transferir capacidades practicas para integrar IA generativa en la gestion empresarial y academica.</div>
+        </div>
+
+        <!-- 1 -->
+        <section id="que-es" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Que es este taller
+          </h2>
+          <p>La <strong>Transformacion Digital Empresarial mediante Inteligencia Artificial</strong> es un proceso organisacional que combina herramientas cognitivas, automatizacion de flujos de trabajo y rediseño de procesos para incrementar la productividad, la calidad y la velocidad de decision. Este taller reune a siete plataformas de IA de frontera que, en conjunto, cubren la totalidad de las necesidades cognitiveas de una organizacion moderna: generacion de texto, analisis documental, ingenieria de software, traduccion, vision artificial y razonamiento logico.</p>
+          <p>La wiki no es un curso teorico de IA, sino una guia practica de aplicacion inmediata. Cada modulo entrega una descripcion tecnica del origen y la arquitectura de la plataforma, sus capacidades clave, casos de uso reales y, sobre todo, <strong>tres prompts listos para copiar y ejecutar</strong> en la herramienta correspondiente. Esto convierte el contenido en un activo de productividad desde el primer minuto.</p>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 bg-light">
+                <div class="card-body">
+                  <i class="bi bi-lightning-charge-fill text-primary fs-3"></i>
+                  <h6 class="fw-bold mt-2 mb-1">Practico</h6>
+                  <p class="small text-secondary mb-0">Cada modulo incluye prompts accionables.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 bg-light">
+                <div class="card-body">
+                  <i class="bi bi-shield-check text-primary fs-3"></i>
+                  <h6 class="fw-bold mt-2 mb-1">Soberano</h6>
+                  <p class="small text-secondary mb-0">Privilegia opciones de codigo abierto y despliegue local.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 bg-light">
+                <div class="card-body">
+                  <i class="bi bi-graph-up-arrow text-primary fs-3"></i>
+                  <h6 class="fw-bold mt-2 mb-1">Escalable</h6>
+                  <p class="small text-secondary mb-0">Aplicable desde Pymes hasta instituciones.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="objetivos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Objetivos
+          </h2>
+          <div class="list-group list-group-flush">
+            <div class="list-group-item border-0 border-bottom d-flex gap-3 py-3">
+              <i class="bi bi-bullseye text-primary fs-4"></i>
+              <div><strong>Conocer el ecosistema global de IA</strong><p class="text-secondary small mb-0">Diferenciar las plataformas clave del mercado y su filosofia tecnologica, identificando fortalezas y limitaciones.</p></div>
+            </div>
+            <div class="list-group-item border-0 border-bottom d-flex gap-3 py-3">
+              <i class="bi bi-lightbulb-fill text-primary fs-4"></i>
+              <div><strong>Aplicar prompts de ingenieria avanzada</strong><p class="text-secondary small mb-0">Disenar instrucciones estructuradas que produzcan salidas profesionales, auditables y replicables.</p></div>
+            </div>
+            <div class="list-group-item border-0 border-bottom d-flex gap-3 py-3">
+              <i class="bi bi-gear-wide-connected text-primary fs-4"></i>
+              <div><strong>Integrar IA en procesos empresariales</strong><p class="text-secondary small mb-0">Automatizar tareas cognitivas y reducir tiempos de produccion documental, tecnica y de investigacion.</p></div>
+            </div>
+            <div class="list-group-item border-0 border-bottom d-flex gap-3 py-3">
+              <i class="bi bi-shield-fill-check text-primary fs-4"></i>
+              <div><strong>Gobernar la informacion con criterio</strong><p class="text-secondary small mb-0">Seleccionar la herramienta adecuada segun privacidad, costo y soberania de datos institucionales.</p></div>
+            </div>
+            <div class="list-group-item border-0 d-flex gap-3 py-3">
+              <i class="bi bi-people-fill text-primary fs-4"></i>
+              <div><strong>Capacitar a la comunidad UPTPC</strong><p class="text-secondary small mb-0">Formar una red interna de practicantes de IA que actuen como multiplicadores en sus unidades.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 -->
+        <section id="alcance" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Alcance metodologico
+          </h2>
+          <p>El taller se enfoca en plataformas accesibles desde el navegador web, sin requerimientos de hardware especializado para el usuario final. Esto permite que cualquier miembro de la UPTPC pueda comenzar a experimentar inmediatamente, independientemente de su perfil tecnico. Sin embargo, para cada herramienta se mencionan rutas avanzadas de integracion mediante APIs y despliegues locales para los equipos de TI que requieran un mayor control.</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <h6 class="fw-bold text-primary"><i class="bi bi-check2-circle me-1"></i>Incluye</h6>
+                  <ul class="small mb-0">
+                    <li>Siete plataformas con alcance productivo real.</li>
+                    <li>Veintiun prompts profesionales listos para usar.</li>
+                    <li>Tabla comparativa para seleccion por caso de uso.</li>
+                    <li>Hoja de ruta de adopcion organizacional.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <h6 class="fw-bold text-danger"><i class="bi bi-x-circle me-1"></i>No incluye</h6>
+                  <ul class="small mb-0">
+                    <li>Programacion desde cero de modelos propios.</li>
+                    <li>Despliegue de infraestructura GPU on-premise.</li>
+                    <li>Consultoria legal sobre propiedad intelectual.</li>
+                    <li>Soporte individualizado por fuera del taller.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section id="audiencia" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Audiencia
+          </h2>
+          <p>El contenido esta calibrado para tres perfiles complementarios dentro de la UPTPC y de las organizaciones aliadas: <strong>docentes</strong> que deseen transformar sus practicas pedagogicas, <strong>investigadores</strong> que requieran acelerar la revision de literatura y la generacion de hallazgos, y <strong>profesionales administrativos</strong> que necesiten automatizar la produccion documental. No se requiere experiencia previa con IA, pero si alfabetizacion digital basica.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr>
+                  <th>Perfil</th>
+                  <th>Modulos recomendados</th>
+                  <th>Beneficio principal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><i class="bi bi-person-video2 text-primary me-1"></i>Docente</td>
+                  <td>NotebookLM, Gemini, Kimi</td>
+                  <td>Diseno instruccional acelerado</td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-eyeglasses text-primary me-1"></i>Investigador</td>
+                  <td>NotebookLM, DeepSeek, Qwen</td>
+                  <td>Revision de literatura sin alucinaciones</td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-briefcase-fill text-primary me-1"></i>Administrativo</td>
+                  <td>Gemini, AI Studio, Z.AI</td>
+                  <td>Automatizacion documental y reportes</td>
+                </tr>
+                <tr>
+                  <td><i class="bi bi-code-slash text-primary me-1"></i>Desarrollador</td>
+                  <td>AI Studio, Qwen, DeepSeek</td>
+                  <td>Prototipado de software con IA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="estructura" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Estructura de la wiki
+          </h2>
+          <p>La wiki esta compuesta por una pagina de inicio y nueve modulos independientes. Cada modulo sigue una estructura identica de seis secciones: introduccion, origen y evolucion, caracteristicas tecnicas, casos de uso, ventajas clave y conclusion con prompts. Esta regularidad permite al lector saber exactamente donde encontrar cada tipo de informacion sin importar la plataforma que este consultando.</p>
+          <ol class="list-group list-group-numbered">
+            <li class="list-group-item border-0 border-bottom"><strong>Introduccion</strong> <span class="text-secondary small">(esta pagina)</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>Z.AI</strong> <span class="text-secondary small">- ecosistema agéntico de Tsinghua</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>Google AI Studio</strong> <span class="text-secondary small">- playground de desarrolladores</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>Gemini</strong> <span class="text-secondary small">- multimodalidad nativa</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>NotebookLM</strong> <span class="text-secondary small">- anclaje estricto a fuentes</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>Qwen</strong> <span class="text-secondary small">- open-weights multilingue</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>DeepSeek</strong> <span class="text-secondary small">- razonamiento transparente</span></li>
+            <li class="list-group-item border-0 border-bottom"><strong>Kimi</strong> <span class="text-secondary small">- contexto ultra largo</span></li>
+            <li class="list-group-item border-0"><strong>Comparativa y Conclusion</strong> <span class="text-secondary small">- seleccion por caso de uso</span></li>
+          </ol>
+        </section>
+
+        <!-- 6 -->
+        <section id="glosario" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Glosario rapido
+          </h2>
+          <div class="accordion" id="glossary">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g1">
+                  LLM (Large Language Model)
+                </button>
+              </h2>
+              <div id="g1" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Modelo de lenguaje de gran tamano entrenado sobre enormes corpus de texto para predecir y generar lenguaje natural con coherencia semantica.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g2">
+                  Prompt
+                </button>
+              </h2>
+              <div id="g2" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Instruccion o secuencia de instrucciones que el usuario entrega al modelo para guiar su respuesta. La calidad del prompt determina la calidad de la salida.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g3">
+                  Multimodal
+                </button>
+              </h2>
+              <div id="g3" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Capacidad de un modelo para procesar simultaneamente texto, imagen, audio y video dentro de un mismo flujo de inferencia.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g4">
+                  MoE (Mixture of Experts)
+                </button>
+              </h2>
+              <div id="g4" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Arquitectura que divide el modelo en multiples "expertos" especializados y activa solo los necesarios por consulta, reduciendo el costo computacional.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g5">
+                  Open weights / Open source
+                </button>
+              </h2>
+              <div id="g5" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Modelos cuyos pesos entrenados y, en ocasiones, su codigo, se publican para que la comunidad pueda auditarlos, ejecutarlos localmente y adaptarlos de forma soberana.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#g6">
+                  Grounding
+                </button>
+              </h2>
+              <div id="g6" class="accordion-collapse collapse" data-bs-parent="#glossary">
+                <div class="accordion-body text-secondary small">Tecnica por la cual el modelo confina sus respuestas exclusivamente al conjunto de documentos suministrado por el usuario, eliminando las alucinaciones.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 -->
+        <section id="siguiente" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Siguiente paso
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4 text-center">
+              <i class="bi bi-rocket-takeoff display-6 mb-2"></i>
+              <h5 class="fw-bold">Listo para comenzar</h5>
+              <p class="mb-3">Inicie con el primer modulo de la wiki y avance a su propio ritmo. Cada modulo es independiente.</p>
+              <a href="z-ai.html" class="btn btn-light btn-lg"><i class="bi bi-arrow-right-circle me-1"></i> Ir a Z.AI</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> Inicio</a>
+          <a href="z-ai.html" class="btn btn-primary">Z.AI <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>

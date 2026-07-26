@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM | Wiki IA UPTPC</title>
+  <meta name="description" content="El Cuaderno Inteligente de Google Labs - Google Labs. Modulo del taller de Transformacion Digital Empresarial mediante IA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="introduccion.html"><i class="bi bi-book me-1"></i>Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-bold" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">NotebookLM</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero del modulo -->
+  <header class="border-bottom" style="background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-2 text-center text-md-start">
+          <img src="../assets/logos/notebooklm.svg" alt="NotebookLM" height="96" />
+        </div>
+        <div class="col-md-7">
+          <span class="badge text-bg-primary rounded-pill mb-2">Investigacion</span>
+          <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">NotebookLM</h1>
+          <p class="text-secondary mb-0">El Cuaderno Inteligente de Google Labs</p>
+          <p class="small text-secondary mb-0 mt-1"><i class="bi bi-building me-1"></i>Google Labs</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button id="btnExpandAll" class="btn btn-outline-primary btn-sm" type="button">
+            <i class="bi bi-chevron-double-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> Secciones
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#introduccion">#1 Introduccion</a>
+              <a class="nav-link link-secondary" href="#origen">#2 Origen y evolucion</a>
+              <a class="nav-link link-secondary" href="#caracteristicas">#3 Caracteristicas</a>
+              <a class="nav-link link-secondary" href="#como-usa">#4 Como se utiliza</a>
+              <a class="nav-link link-secondary" href="#casos">#5 Casos de uso</a>
+              <a class="nav-link link-secondary" href="#ventajas">#6 Ventajas clave</a>
+              <a class="nav-link link-secondary" href="#prompts">#7 Prompts listos</a>
+              <a class="nav-link link-secondary" href="#conclusion">#8 Conclusion</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3 text-center">
+            <div class="card-body">
+              <img src="../assets/logos/notebooklm.svg" alt="NotebookLM" height="64" class="mb-2" />
+              <p class="small text-secondary mb-0">NotebookLM es un cuaderno de notas inteligente potenciado por IA, concebido por Google Labs. Funciona como un colaborador cognitivo de alta fidelidad que se sumerge en los materiales que el usuario provee, eliminando alucinaciones mediante anclaje estricto a fuentes.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <main class="col-lg-9">
+
+        <div class="alert alert-primary d-flex align-items-start gap-2">
+          <i class="bi bi-stars fs-5"></i>
+          <div>NotebookLM es un cuaderno de notas inteligente potenciado por IA, concebido por Google Labs. Funciona como un colaborador cognitivo de alta fidelidad que se sumerge en los materiales que el usuario provee, eliminando alucinaciones mediante anclaje estricto a fuentes.</div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="introduccion" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Introduccion y Concepto
+          </h2>
+          <p><strong>Que es NotebookLM:</strong> En terminos sencillos y bajo una optica moderna, NotebookLM es un cuaderno de notas inteligente y un entorno de investigacion virtual potenciado por inteligencia artificial, concebido por la division de experimentacion avanzada de Google. Respaldado por la arquitectura multimodal de la familia de modelos Gemini, NotebookLM no funciona como un buscador tradicional de internet ni como un chatbot generico, sino como un colaborador cognitivo de alta fidelidad que se sumerge de forma selectiva en los materiales que el usuario decide proveerle.</p><p><strong>Que se hace con ella:</strong> Su proposito medular en el ecosistema actual de la productividad tecnologica es actuar como un optimizador del procesamiento de textos y fuentes multimedia. A traves de una interfaz de doble panel, la herramienta permite interrogar colecciones masivas de archivos, sintetizar ideas interconectadas y generar derivados academicos con la certeza metodologica de que las respuestas provienen unica y exclusivamente del corpus de datos cargado por el usuario, mitigando por completo las alucinaciones o invenciones conceptuales.</p>
+        </section>
+
+        <!-- 2. Origen -->
+        <section id="origen" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Origen y Evolucion
+          </h2>
+          <p>El proyecto germino bajo el cobijo de Google Labs, la incubadora de tecnologias experimentales de Google, donde fue presentado inicialmente a mediados de 2023 bajo el nombre en clave de Project Tailwind. La genesis del desarrollo respondio a una necesidad recurrente manifestada por la comunidad academica, literaria e investigativa: el agobio informativo derivado de la dispersion de apuntes, articulos cientificos y documentos tecnicos de gran extension.</p><p>La filosofia rectora de NotebookLM se cimenta sobre dos pilares irrevocables: la soberania del usuario y el control estricto del contexto operativo. A nivel institucional, el proyecto fue disenado bajo la premisa de respetar los derechos de autor y la confidencialidad de la propiedad intelectual.</p><p>A diferencia de los modelos comerciales estandar, Google Labs establecio desde el primer dia que los datos, anotaciones y documentos cargados en NotebookLM se mantienen estrictamente aislados en el perfil del usuario; es decir, la inteligencia artificial no absorbe ni utiliza estos archivos privados para entrenar algoritmos publicos, garantizando un entorno de experimentacion cientifica seguro y etico.</p>
+        </section>
+
+        <!-- 3. Caracteristicas -->
+        <section id="caracteristicas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Caracteristicas Tecnicas
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">1</span>
+                <h6 class="fw-bold mb-0">Anclaje Estricto a Fuentes (Grounding)</h6>
+              </div>
+              <p class="text-secondary small mb-0">El modelo se somete a un confinamiento semantico absoluto. El usuario puede alimentar el cuaderno digital cargando multiples archivos PDF, documentos de Google Docs, hojas de calculo, notas escritas a mano, enlaces de sitios web, archivos de texto plano e incluso transcripciones de videos publicos de YouTube. La IA procesa estos insumos y restringe sus respuestas exclusivamente a dicho universo de datos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">2</span>
+                <h6 class="fw-bold mb-0">Citas y Referencias Directas Integradas</h6>
+              </div>
+              <p class="text-secondary small mb-0">Cada vez que la herramienta emite una respuesta, genera automaticamente hipervinculos numericos. Al hacer clic sobre ellos, el panel de fuentes se despliega instantaneamente, resaltando el parrafo, linea o numero de pagina exacto de donde se extrajo la informacion, permitiendo una auditoria inmediata y un riguroso control de veracidad cientifica.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">3</span>
+                <h6 class="fw-bold mb-0">Guias de Estudio Automaticas</h6>
+              </div>
+              <p class="text-secondary small mb-0">Con un solo clic, la interfaz procesa el conjunto de fuentes y genera herramientas de andamiaje cognitivo como resumenes ejecutivos, cronologias de eventos, glosarios conceptuales alineados a la jerga del autor y cuestionarios de preguntas frecuentes (FAQ) con fines de autoevaluacion.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">4</span>
+                <h6 class="fw-bold mb-0">Resumenes de Audio (Audio Overviews)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Esta revolucionaria funcion transforma el texto escrito en una conversacion de audio sumamente fluida e interactiva en formato podcast, donde dos presentadores de IA debaten, ironizan y desglosan los conceptos complejos del material cargado, proporcionando una via alternativa de aprendizaje auditivo.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 4. Como se utiliza -->
+        <section id="como-usa" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Como se Utiliza
+          </h2>
+          <p>El flujo de trabajo cotidiano se organiza de manera logica y secuencial. <strong>1.</strong> Creacion de un Cuaderno (Notebook): el usuario inicializa un espacio de trabajo especifico destinado a un tema de estudio o proyecto de investigacion particular.</p><p><strong>2.</strong> Carga de Fuentes: se seleccionan e indexan los archivos de referencia desde el ordenador, Google Drive o enlaces web. <strong>3.</strong> Interaccion Mediante Chat: a traves del panel conversacional, el usuario formula preguntas, solicita comparaciones o instruye la redaccion de resumenes transversales. <strong>4.</strong> Guardado de Notas Integradas: las respuestas de valor pueden guardarse directamente como notas editables.</p>
+        </section>
+
+        <!-- 5. Casos de uso -->
+        <section id="casos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Casos de Uso Especificos
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-code text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Estructuracion de Tesis y Proyectos de Grado</h6>
+              </div>
+              <p class="text-secondary small mb-0">Un estudiante universitario que se enfrenta al desarrollo de su marco teorico puede cargar de forma simultanea decenas de articulos arbitrados, leyes institucionales y metodologias cualitativas. Al interactuar con el cuaderno, puede solicitarle a la IA que trace paralelismos entre las posturas de diferentes autores o que extraiga las muestras poblacionales, manteniendo siempre el rastro de la cita bibliografica original.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-graph-up text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Diseno Instruccional y Organizacion de Catedras</h6>
+              </div>
+              <p class="text-secondary small mb-0">Un docente o disenador curricular puede compilar libros de texto, planes de estudio antiguos y articulos de vanguardia pedagogica en un solo cuaderno para generar de manera automatizada las rubricas de evaluacion, guias de lectura semanal y resumenes conceptuales para sus presentaciones de clase.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Revision Sistematica de Literatura Cientifica</h6>
+              </div>
+              <p class="text-secondary small mb-0">Investigadores senior enfocados en metaanalisis utilizan la plataforma para interrogar multiples metodologias de manera paralela, descubriendo sesgos, patrones repetitivos o vacios de conocimiento dentro de un area cientifica especifica en una fraccion del tiempo que requeriria la lectura lineal tradicional.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 6. Ventajas -->
+        <section id="ventajas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Ventajas Clave
+          </h2>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr><th>Eje de Analisis</th><th>Ventaja Estructural</th></tr>
+              </thead>
+              <tbody>
+                
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Eliminacion de Alucinaciones</td>
+            <td class="text-secondary">Al carecer de acceso para divagar en la web abierta y cenerse unicamente al marco de datos provisto, las respuestas mantienen un indice de fidelidad y exactitud documental del 100%.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Gobernanza y Privacidad</td>
+            <td class="text-secondary">Los documentos estan blindados bajo la infraestructura de seguridad de Google Labs; no son indexados publicamente, no son accesibles por terceros y se garantiza que no entrenan modelos externos.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Ecosistema Integrado de Notas</td>
+            <td class="text-secondary">La interfaz fusiona las capacidades analiticas de un LLM con la utilidad practica de un procesador de notas tradicional, permitiendo seleccionar fragmentos de respuestas para consolidar esquemas de estudio complejos.</td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info">
+            <strong><i class="bi bi-bullseye me-1"></i>Campos de aplicacion principales:</strong>
+            <p class="mb-0">Estructuracion de tesis y marcos teoricos universitarios, diseno instruccional y organizacion de catedras, revision sistematica de literatura cientifica, analisis legal sobre grandes corpus normativos, y gestion del conocimiento corporativo institucional.</p>
+          </div>
+        </section>
+
+        <!-- 7. Prompts -->
+        <section id="prompts" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Prompts Listos para Aplicar
+          </h2>
+          <p class="text-secondary">Haga clic en <em>Copiar prompt</em> y pegue el texto en la consola de NotebookLM para obtener resultados inmediatos.</p>
+          
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 1</span>
+              <strong>Deteccion de Discrepancias Conceptuales y Vacios Teoricos</strong>
+              <small class="text-secondary d-block">Sobre todas las fuentes cargadas en el cuaderno.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-1">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-1" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Realiza un analisis comparativo y critico de todas las fuentes cargadas en este cuaderno. Identifica explicitamente si existen contradicciones teoricas, discrepancias estadisticas o diferencias metodologicas entre los distintos autores. Si encuentras algun vacio de informacion o un aspecto que las fuentes mencionen pero no profundicen, detallalo con precision indicando las citas correspondientes.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 2</span>
+              <strong>Estructuracion Pedagogica y Temario de Evaluacion</strong>
+              <small class="text-secondary d-block">Para construir un examen de suficiencia tecnica.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-2">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-2" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un disenador instruccional experto. Basandote estrictamente en los documentos, manuales o lecturas provistas en este cuaderno, estructura un temario tematico dividido en 4 unidades logicas para un examen de suficiencia tecnica. Para cada unidad, define los objetivos de aprendizaje esperados y redacta 3 preguntas de desarrollo critico junto con los criterios de evaluacion de cada una. Cita las fuentes exactas que sustentan cada unidad.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 3</span>
+              <strong>Sintesis de Audio Overview para Repaso Movil</strong>
+              <small class="text-secondary d-block">Activa la funcion Audio Overview.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-3">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-3" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Genera un Audio Overview en formato podcast de 10 minutos que resuma los conceptos clave de las fuentes cargadas en este cuaderno. Enfasis en los hallazgos principales, las conexiones entre autores y las aplicaciones practicas para un profesional del sector. Tono didactico pero riguroso.</pre>
+          </div>
+        </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-8-circle-fill text-primary me-2"></i>Conclusion
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4">
+              <h5 class="fw-bold"><i class="bi bi-flag-fill me-1"></i> Llamado a la accion</h5>
+              <p class="mb-3">NotebookLM representa una oportunidad estrategica para que la UPTPC integre IA generativa en sus flujos de trabajo. Se invita a la comunidad academica y empresarial a registrarse en la plataforma, ejecutar los prompts propuestos y evaluar su impacto en la productividad institucional.</p>
+              <a href="qwen.html" class="btn btn-light"><i class="bi bi-arrow-right me-1"></i> Continuar con: Qwen</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="gemini.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> Gemini</a>
+          <a href="qwen.html" class="btn btn-primary">Qwen <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>

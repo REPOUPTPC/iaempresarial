@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google AI Studio | Wiki IA UPTPC</title>
+  <meta name="description" content="La Consola de Desarrollo para Gemini - Google. Modulo del taller de Transformacion Digital Empresarial mediante IA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="introduccion.html"><i class="bi bi-book me-1"></i>Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-bold" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Google AI Studio</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero del modulo -->
+  <header class="border-bottom" style="background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-2 text-center text-md-start">
+          <img src="../assets/logos/ai-studio.svg" alt="Google AI Studio" height="96" />
+        </div>
+        <div class="col-md-7">
+          <span class="badge text-bg-primary rounded-pill mb-2">Desarrollo</span>
+          <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">Google AI Studio</h1>
+          <p class="text-secondary mb-0">La Consola de Desarrollo para Gemini</p>
+          <p class="small text-secondary mb-0 mt-1"><i class="bi bi-building me-1"></i>Google</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button id="btnExpandAll" class="btn btn-outline-primary btn-sm" type="button">
+            <i class="bi bi-chevron-double-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> Secciones
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#introduccion">#1 Introduccion</a>
+              <a class="nav-link link-secondary" href="#origen">#2 Origen y evolucion</a>
+              <a class="nav-link link-secondary" href="#caracteristicas">#3 Caracteristicas</a>
+              <a class="nav-link link-secondary" href="#como-usa">#4 Como se utiliza</a>
+              <a class="nav-link link-secondary" href="#casos">#5 Casos de uso</a>
+              <a class="nav-link link-secondary" href="#ventajas">#6 Ventajas clave</a>
+              <a class="nav-link link-secondary" href="#prompts">#7 Prompts listos</a>
+              <a class="nav-link link-secondary" href="#conclusion">#8 Conclusion</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3 text-center">
+            <div class="card-body">
+              <img src="../assets/logos/ai-studio.svg" alt="Google AI Studio" height="64" class="mb-2" />
+              <p class="small text-secondary mb-0">Google AI Studio es el entorno web de desarrollo interactivo (playground) provisto por Google para interactuar de forma directa y sin fricciones con la API de la familia de modelos Gemini, constituyendo el puente metodologico indispensable entre la experimentacion y el despliegue productivo.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <main class="col-lg-9">
+
+        <div class="alert alert-primary d-flex align-items-start gap-2">
+          <i class="bi bi-stars fs-5"></i>
+          <div>Google AI Studio es el entorno web de desarrollo interactivo (playground) provisto por Google para interactuar de forma directa y sin fricciones con la API de la familia de modelos Gemini, constituyendo el puente metodologico indispensable entre la experimentacion y el despliegue productivo.</div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="introduccion" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Introduccion y Concepto
+          </h2>
+          <p><strong>Que es Google AI Studio:</strong> En terminos sencillos pero rigurosamente tecnicos, Google AI Studio es un entorno web de desarrollo interactivo (comunmente denominado playground o banco de pruebas) provisto por Google. Su funcion primaria es actuar como una consola de experimentacion en tiempo real que permite interactuar de forma directa con los modelos fundacionales de Gemini mediante su interfaz de programacion de aplicaciones (API), facilitando el analisis del comportamiento del modelo ante diversas estructuras de instrucciones.</p><p><strong>Que se hace con ella:</strong> Su proposito medular es permitir el diseno, la depuracion, el ajuste fino y la validacion logica de prompts complejos antes de comprometer recursos en la escritura de codigo en un entorno de desarrollo integrado (IDE). Google AI Studio permite a desarrolladores e investigadores refinar la semantica del modelo, controlar sus variables probabilisticas de salida y empaquetar de forma estructurada las instrucciones del sistema, reduciendo sustancialmente el ciclo de desarrollo.</p>
+        </section>
+
+        <!-- 2. Origen -->
+        <section id="origen" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Origen y Evolucion
+          </h2>
+          <p>La plataforma nacio originalmente bajo la denominacion de MakerSuite a principios de 2023, concebida como un entorno ligero y minimalista para facilitar a los creadores de software el acceso temprano a los modelos logicos de Google. Ante la rapida maduracion de la arquitectura multimodal de Gemini y la consolidacion de Google DeepMind, la corporacion ejecuto un replanteamiento estructural de la herramienta.</p><p>Esto derivo en su rebranding hacia Google AI Studio, transformandola en la puerta de entrada tecnica obligatoria para que la comunidad global de desarrolladores acceda a una de las capas de desarrollo gratuitas mas potentes del mercado de la inteligencia artificial.</p><p>La filosofia central detras de Google AI Studio se asienta sobre la democratizacion del desarrollo rapido. Google reconocio que configurar entornos de desarrollo locales con complejas integraciones de SDKs y autenticaciones SSL representa una barrera de entrada para la experimentacion agil. AI Studio resuelve este problema al proporcionar una infraestructura web sin costo inicial de configuracion, donde un investigador, programador o estudiante puede probar hipotesis complejas de logica de datos en segundos directamente desde el navegador.</p>
+        </section>
+
+        <!-- 3. Caracteristicas -->
+        <section id="caracteristicas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Caracteristicas Tecnicas
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">1</span>
+                <h6 class="fw-bold mb-0">Chat Prompts</h6>
+              </div>
+              <p class="text-secondary small mb-0">Disenados especificamente para simular e iterar sobre experiencias conversacionales complejas. Permiten definir el rol base del modelo y estructurar de manera previa un historico artificial de interacciones (historias del usuario y del asistente) para ensenar al sistema el flujo de interaccion, el tono de las respuestas y el manejo de excepciones logicas antes de exponer la interfaz al usuario final.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">2</span>
+                <h6 class="fw-bold mb-0">Freeform Prompts (Formato Libre)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Un lienzo abierto donde se puede combinar texto plano con archivos multimedia sin una estructura rigida previa. Es la herramienta ideal para la exploracion inicial, tareas creativas de redaccion, sintesis de video o analisis directo de grandes bloques de texto gracias a la insercion libre de variables contextuales.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">3</span>
+                <h6 class="fw-bold mb-0">Structured Prompts (Few-shot Learning)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Representan una de las tecnicas de ingenieria de prompts mas avanzadas. Mediante esta interfaz, el desarrollador proporciona una serie estructurada de ejemplos (parametros de entrada y de salida esperados) para guiar analiticamente al modelo sobre como procesar datos heterogeneos. Util para forzar al modelo a devolver salidas en formatos estrictamente limpios, como estructuras JSON.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">4</span>
+                <h6 class="fw-bold mb-0">Control de Parametros de Inferencia</h6>
+              </div>
+              <p class="text-secondary small mb-0">A diferencia de los entornos comerciales, AI Studio otorga control granular sobre las variables matematicas del modelo: Temperatura (aleatoriedad logica), System Instructions (rol permanente jerarquico) y Safety Settings (tolerancia ante contenidos de acoso, incitacion al odio, contenido explicito o informacion peligrosa).</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 4. Como se utiliza -->
+        <section id="como-usa" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Como se Utiliza
+          </h2>
+          <p>El flujo de trabajo esta disenado con un proposito de integracion transparente para agilizar el traslado de las pruebas hacia entornos reales de software. La gestion de API Keys (Claves de API) permite con un solo clic generar credenciales personales a traves de Google Cloud para realizar llamadas HTTP seguras al modelo Gemini desde aplicaciones locales.</p><p>La funcion "Get Code" (Obtener Codigo) compila y presenta de forma automatica el prompt estructurado traducido a fragmentos listos para produccion en Python, JavaScript, Swift, Kotlin, o en formato cURL. Tambien permite arrastrar archivos pesados (PDFs, bases de datos, audio, video) para validar la respuesta del modelo bajo cargas pesadas.</p>
+        </section>
+
+        <!-- 5. Casos de uso -->
+        <section id="casos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Casos de Uso Especificos
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-code text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Automatizacion Estructurada de Flujos de Trabajo</h6>
+              </div>
+              <p class="text-secondary small mb-0">Permite fijar la temperatura en cero y esquemas de salida estrictos, lo que lo hace ideal para tareas repetitivas donde se requiere determinismo absoluto (clasificacion, extraccion de datos, generacion de JSON para integraciones).</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-graph-up text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Diseno Rapido de Prototipos de Software (MVP)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Construye rapidamente MVPs con capacidades cognitivas integradas. El desarrollador itera el prompt en el playground y, cuando funciona, exporta el codigo con un clic a su lenguaje preferido.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Clasificadores Automatizados para Datos Academicos</h6>
+              </div>
+              <p class="text-secondary small mb-0">Construccion de clasificadores automatizados para analisis de datos academicos mediante few-shot learning: el desarrollador provee ejemplos etiquetados y el modelo aprende a clasificar nuevos registros con precision.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 6. Ventajas -->
+        <section id="ventajas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Ventajas Clave
+          </h2>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr><th>Eje de Analisis</th><th>Ventaja Estructural</th></tr>
+              </thead>
+              <tbody>
+                
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Control Determinista</td>
+            <td class="text-secondary">Permite fijar la temperatura en cero y estructurar esquemas de salida estrictos, a diferencia de los chatbots convencionales que ofrecen respuestas dinamicas no estructuradas.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Formatos de Salida</td>
+            <td class="text-secondary">Opcion de forzar salidas en JSON validos y limpios de manera nativa mediante esquemas de validacion, en contraste con salidas en texto enriquecido (Markdown) con explicaciones decorativas adicionales.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Exportabilidad a Codigo</td>
+            <td class="text-secondary">Exporta instantaneamente los flujos disenados a multiples lenguajes de programacion, mientras que los chatbots convencionales requieren copiar y adaptar manualmente las interacciones.</td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info">
+            <strong><i class="bi bi-bullseye me-1"></i>Campos de aplicacion principales:</strong>
+            <p class="mb-0">Automatizacion estructurada de flujos de trabajo, diseno rapido de prototipos de software (MVPs) que integran capacidades cognitivas, construccion de clasificadores automatizados para analisis de datos academicos y creacion de agentes autonomos altamente adaptados a directrices operativas especificas.</p>
+          </div>
+        </section>
+
+        <!-- 7. Prompts -->
+        <section id="prompts" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Prompts Listos para Aplicar
+          </h2>
+          <p class="text-secondary">Haga clic en <em>Copiar prompt</em> y pegue el texto en la consola de Google AI Studio para obtener resultados inmediatos.</p>
+          
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 1</span>
+              <strong>Configuracion de System Instruction Academico</strong>
+              <small class="text-secondary d-block">Para el panel lateral permanente.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-1">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-1" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">[ROLE]
+Actua como un Evaluador Metodologico y Consultor Academico de nivel de postgrado.
+
+[OBJECTIVE]
+Tu meta exclusiva es analizar las propuestas cientificas de los estudiantes y senalar inconsistencias en su diseno experimental o marco metodologico.
+
+[GUIDELINES]
+- Adopta un tono formal, tecnico, sumamente analitico y directo.
+- No uses adjetivos calificativos ni realices introducciones conversacionales ("Hola", "Claro", "Entiendo").
+- Responde estructurando tu analisis bajo tres subdivisiones jerarquicas: 1. Deficiencias del Diseno, 2. Violacion de Normas de Rigor Academico, 3. Propuesta de Correccion Tecnica.
+- Si el usuario provee informacion incompleta, solicita la variable metodologica faltante de forma explicita.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 2</span>
+              <strong>Prompt Structured (Few-Shot Learning)</strong>
+              <small class="text-secondary d-block">Clasificador semantico con ejemplos entrada/salida.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-2">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-2" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">[CONTEXT]
+Clasificador semantico de comentarios de red academica para categorizar reportes de seguridad en el laboratorio de telematica.
+
+[INPUT 1]
+"El router del laboratorio 3 se reinicia solo cada noche alrededor de las 10pm."
+[OUTPUT 1]
+{"categoria": "hardware", "severidad": "advertencia", "modulo": "router_lab3"}
+
+[INPUT 2]
+"No puedo acceder al servidor de bases de datos desde la subred administrativa."
+[OUTPUT 2]
+{"categoria": "red", "severidad": "critico", "modulo": "servidor_bd"}
+
+[INPUT 3]
+Inserta aqui el nuevo comentario del usuario.
+[OUTPUT 3]</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 3</span>
+              <strong>Freeform Prompt para Sintesis de Documentos</strong>
+              <small class="text-secondary d-block">Sobre archivos PDF largos cargados al playground.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-3">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-3" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Analiza el libro tecnico cargado en esta sesion y elabora un mapa conceptual estructurado en formato JSON con la siguiente jerarquia: { "tema_principal": "...", "subtemas": [ { "nombre": "...", "conceptos_clave": ["..."], "pagina_referencia": N } ] }. Devuelve unicamente el JSON, sin explicaciones adicionales.</pre>
+          </div>
+        </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-8-circle-fill text-primary me-2"></i>Conclusion
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4">
+              <h5 class="fw-bold"><i class="bi bi-flag-fill me-1"></i> Llamado a la accion</h5>
+              <p class="mb-3">Google AI Studio representa una oportunidad estrategica para que la UPTPC integre IA generativa en sus flujos de trabajo. Se invita a la comunidad academica y empresarial a registrarse en la plataforma, ejecutar los prompts propuestos y evaluar su impacto en la productividad institucional.</p>
+              <a href="gemini.html" class="btn btn-light"><i class="bi bi-arrow-right me-1"></i> Continuar con: Gemini</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="introduccion.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> Introduccion</a>
+          <a href="gemini.html" class="btn btn-primary">Gemini <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>

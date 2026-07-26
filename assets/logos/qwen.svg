@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="qw" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="180" height="180" rx="40" fill="url(#qw)"/>
+  <text x="100" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="white" text-anchor="middle">Qwen</text>
+  <circle cx="155" cy="50" r="8" fill="#FBBF24"/>
+</svg>

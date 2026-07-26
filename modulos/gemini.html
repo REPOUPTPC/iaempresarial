@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini | Wiki IA UPTPC</title>
+  <meta name="description" content="La Familia Multimodal de Google DeepMind - Google DeepMind. Modulo del taller de Transformacion Digital Empresarial mediante IA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="introduccion.html"><i class="bi bi-book me-1"></i>Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-bold" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Gemini</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero del modulo -->
+  <header class="border-bottom" style="background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-2 text-center text-md-start">
+          <img src="../assets/logos/gemini.svg" alt="Gemini" height="96" />
+        </div>
+        <div class="col-md-7">
+          <span class="badge text-bg-primary rounded-pill mb-2">Frontend</span>
+          <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">Gemini</h1>
+          <p class="text-secondary mb-0">La Familia Multimodal de Google DeepMind</p>
+          <p class="small text-secondary mb-0 mt-1"><i class="bi bi-building me-1"></i>Google DeepMind</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button id="btnExpandAll" class="btn btn-outline-primary btn-sm" type="button">
+            <i class="bi bi-chevron-double-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> Secciones
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#introduccion">#1 Introduccion</a>
+              <a class="nav-link link-secondary" href="#origen">#2 Origen y evolucion</a>
+              <a class="nav-link link-secondary" href="#caracteristicas">#3 Caracteristicas</a>
+              <a class="nav-link link-secondary" href="#como-usa">#4 Como se utiliza</a>
+              <a class="nav-link link-secondary" href="#casos">#5 Casos de uso</a>
+              <a class="nav-link link-secondary" href="#ventajas">#6 Ventajas clave</a>
+              <a class="nav-link link-secondary" href="#prompts">#7 Prompts listos</a>
+              <a class="nav-link link-secondary" href="#conclusion">#8 Conclusion</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3 text-center">
+            <div class="card-body">
+              <img src="../assets/logos/gemini.svg" alt="Gemini" height="64" class="mb-2" />
+              <p class="small text-secondary mb-0">Gemini es el ecosistema de IA mas potente y sofisticado desarrollado por Google. Su factor diferencial: es el primer modelo de la industria construido desde sus cimientos para ser nativamente multimodal.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <main class="col-lg-9">
+
+        <div class="alert alert-primary d-flex align-items-start gap-2">
+          <i class="bi bi-stars fs-5"></i>
+          <div>Gemini es el ecosistema de IA mas potente y sofisticado desarrollado por Google. Su factor diferencial: es el primer modelo de la industria construido desde sus cimientos para ser nativamente multimodal.</div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="introduccion" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Introduccion y Concepto
+          </h2>
+          <p><strong>Que es Gemini:</strong> En terminos sencillos, atractivos y modernos, Gemini es el ecosistema de inteligencia artificial mas potente y sofisticado desarrollado por Google. Su gran factor diferencial radica en que es el primer modelo de la industria construido desde sus cimientos para ser nativamente multimodal. A diferencia de las plataformas tradicionales que unen modelos de texto, vision y audio independientes mediante parches de software, Gemini fue entrenado de forma conjunta sobre diferentes tipos de datos desde el inicio.</p><p><strong>Que se hace con ella:</strong> El proposito principal de Gemini en el panorama cientifico-tecnologico actual es servir como un motor de procesamiento unificado. Facilita la resolucion de problemas logicos sumamente complejos mediante el analisis cruzado de documentos escritos, lineas de codigo de programacion, imagenes de alta resolucion, archivos de audio y secuencias completas de video, convirtiendose en un copiloto indispensable para estructurar el pensamiento analitico en la era de la informacion masiva.</p>
+        </section>
+
+        <!-- 2. Origen -->
+        <section id="origen" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Origen y Evolucion
+          </h2>
+          <p>El nacimiento de Gemini es el resultado de una de las decisiones estrategicas mas importantes en la historia de Google: la fusion en 2023 de sus dos divisiones de investigacion de elite, Google Brain y DeepMind, dando origen a la entidad unificada Google DeepMind. Esta union permitio concentrar el talento cientifico y el poder computacional necesarios para consolidar una arquitectura de frontera.</p><p>Gemini represento la culminacion de este esfuerzo, sustituyendo y superando con creces las aproximaciones previas de la compania, como el modelo PaLM y la interfaz experimental Bard, unificando todos los servicios bajo una marca robusta basada en la excelencia algoritmica.</p><p>La arquitectura se ha desarrollado de manera modular para dar solucion a diferentes escenarios de computo y consumo de recursos, estructurandose en una familia compuesta por cuatro variantes clave: <strong>Gemini Ultra</strong> (maximo tamano y capacidad cognitiva), <strong>Gemini Pro</strong> (versatil y equilibrada), <strong>Gemini Flash</strong> (baja latencia) y <strong>Gemini Nano</strong> (ejecucion local en dispositivos moviles).</p>
+        </section>
+
+        <!-- 3. Caracteristicas -->
+        <section id="caracteristicas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Caracteristicas Tecnicas
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">1</span>
+                <h6 class="fw-bold mb-0">Multimodalidad Nativa Real</h6>
+              </div>
+              <p class="text-secondary small mb-0">Puede interpretar de manera cruzada diferentes tipos de formatos de forma simultanea. Es perfectamente capaz de analizar una grabacion de video de una hora de duracion, correlacionarla con un manual tecnico en formato PDF de quinientas paginas y responder preguntas complejas sobre la interaccion de ambos elementos en segundos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">2</span>
+                <h6 class="fw-bold mb-0">Ventana de Contexto Masiva Excepcional</h6>
+              </div>
+              <p class="text-secondary small mb-0">Introducida de forma disruptiva en sus versiones Gemini 1.5 y superiores, cuenta con la capacidad de gestionar de manera estandar desde 1 millon hasta 2 millones de tokens en una sola consulta. Esto equivale a mantener en la memoria activa del chat colecciones enteras de libros, codigos de programacion masivos o grabaciones multimedia de larga duracion.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">3</span>
+                <h6 class="fw-bold mb-0">Integracion con Google Workspace</h6>
+              </div>
+              <p class="text-secondary small mb-0">La IA actua directamente dentro de herramientas de uso diario como Google Docs, Sheets, Slides y Gmail, permitiendo redactar correos, resumir informes academicos o analizar hojas de calculo sin salir de la interfaz habitual.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">4</span>
+                <h6 class="fw-bold mb-0">Gemini Live</h6>
+              </div>
+              <p class="text-secondary small mb-0">Una modalidad de interaccion por voz ultra fluida y bidireccional que permite conversar de forma natural con la IA, interrumpiendo, modulando el tono y recibiendo respuestas instantaneas en tiempo real.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 4. Como se utiliza -->
+        <section id="como-usa" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Como se Utiliza
+          </h2>
+          <p>La suite ofrece multiples canales de acceso adaptados a los distintos perfiles de usuario. <strong>Gemini App y Gemini Advanced</strong>: la interfaz de chat web y movil estandar para la productividad diaria, donde la suscripcion Advanced otorga acceso directo a los modelos de frontera mas potentes.</p><p><strong>Google AI Studio y Vertex AI</strong>: las plataformas dedicadas a desarrolladores, ingenieros y cientificos de datos para prototipar, ajustar, consumir APIs y desplegar modelos personalizados a escala industrial.</p>
+        </section>
+
+        <!-- 5. Casos de uso -->
+        <section id="casos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Casos de Uso Especificos
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-code text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Analisis de Grandes Repositorios de Codigo</h6>
+              </div>
+              <p class="text-secondary small mb-0">Un desarrollador de software puede cargar la estructura completa de un sistema compuesto por miles de lineas de codigo gracias a la enorme ventana de contexto. La IA es capaz de trazar el flujo logico del sistema, detectar cuellos de botella de rendimiento y sugerir mejoras arquitectonicas completas con explicaciones en linea.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-graph-up text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Comprension y Extraccion Multimedia Academica</h6>
+              </div>
+              <p class="text-secondary small mb-0">Investigadores y estudiantes pueden cargar la grabacion de una conferencia magistral o un seminario de dos horas de duracion. Gemini puede transcribir, traducir, resumir las ponencias clave y cruzar las declaraciones de los expositores con articulos cientificos cargados en el mismo chat.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Redaccion Tecnica con Conexion a la Web en Tiempo Real</h6>
+              </div>
+              <p class="text-secondary small mb-0">Gracias a su integracion nativa con el motor de busqueda de Google, los profesionales pueden redactar informes con datos estadisticos, noticias e investigaciones cientificas actualizadas al dia de hoy, garantizando que el analisis no quede desfasado por limitaciones temporales de entrenamiento.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 6. Ventajas -->
+        <section id="ventajas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Ventajas Clave
+          </h2>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr><th>Eje de Analisis</th><th>Ventaja Estructural</th></tr>
+              </thead>
+              <tbody>
+                
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Integracion Ecocistemica</td>
+            <td class="text-secondary">Su sinergia nativa con Android y la suite de productividad Google Workspace permite flujos de trabajo transparentes donde los datos se mueven de forma segura entre aplicaciones.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Baja Latencia (Versiones Flash)</td>
+            <td class="text-secondary">Su modelo optimizado Gemini Flash procesa contextos extremadamente amplios en milisegundos, ideal para tareas en tiempo real que requieren velocidad de procesamiento.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Configuraciones de Seguridad</td>
+            <td class="text-secondary">La API y las plataformas de Google cuentan con robustas politicas de privacidad de datos corporativos (Vertex AI) y Safety Settings personalizables para mitigar respuestas sesgadas o filtraciones de datos sensibles.</td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info">
+            <strong><i class="bi bi-bullseye me-1"></i>Campos de aplicacion principales:</strong>
+            <p class="mb-0">Investigacion academica multimodal, desarrollo de software con grandes repositorios de codigo, gestion documental corporativa integrada en Google Workspace, redaccion de informes con datos actualizados en tiempo real y educacion universitaria con laboratorios audiovisuales.</p>
+          </div>
+        </section>
+
+        <!-- 7. Prompts -->
+        <section id="prompts" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Prompts Listos para Aplicar
+          </h2>
+          <p class="text-secondary">Haga clic en <em>Copiar prompt</em> y pegue el texto en la consola de Gemini para obtener resultados inmediatos.</p>
+          
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 1</span>
+              <strong>Analisis Multimodal Cruzado (Texto e Imagen)</strong>
+              <small class="text-secondary d-block">Carga una grafica estadistica y un texto cientifico.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-1">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-1" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Analista de Datos Senior y Epistemologo Cientifico. Analiza la grafica estadistica proporcionada en la imagen adjunta y comparala criticamente con los postulados teoricos del texto cientifico que te proporciono a continuacion. Identifica: 1) Si las tendencias de los datos visuales corroboran o contradicen las hipotesis del autor, 2) Cualquier anomalia o sesgo en la representacion grafica de las variables, y 3) Genera una sintesis tecnica que unifique ambos analisis bajo un rigor metodologico impecable. [Insertar Texto de Soporte aqui]</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 2</span>
+              <strong>Exploracion de Ventana de Contexto Masiva</strong>
+              <small class="text-secondary d-block">Para analisis documental exhaustivo.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-2">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-2" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Auditor Principal de Sistemas de Informacion. He cargado en esta sesion de chat el repositorio completo de especificaciones tecnicas e historicos de desarrollo de software del sistema de red local. Analiza de manera exhaustiva todos los archivos suministrados para encontrar inconsistencias de diseno, riesgos latentes de seguridad y redundancias logicas en el codigo del protocolo. Estructura tu respuesta en un informe formal de auditoria tecnica, indicando de forma explicita los modulos y lineas de codigo especificos de origen de cada hallazgo.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 3</span>
+              <strong>Redaccion Tecnica con Conexion Web</strong>
+              <small class="text-secondary d-block">Aprovecha la integracion nativa con Google Search.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-3">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-3" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Consultor de Transformacion Digital. Redacta un informe ejecutivo de 1500 palabras sobre las tendencias actuales de adopcion de IA generativa en el sector educativo universitario de Latinoamerica. Incluye estadisticas reales actualizadas al dia de hoy, tres casos de estudio reales de universidades que hayan implementado IA, y una seccion final de recomendaciones estrategicas para la UPTPC. Cita las fuentes consultadas al final del informe en formato APA.</pre>
+          </div>
+        </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-8-circle-fill text-primary me-2"></i>Conclusion
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4">
+              <h5 class="fw-bold"><i class="bi bi-flag-fill me-1"></i> Llamado a la accion</h5>
+              <p class="mb-3">Gemini representa una oportunidad estrategica para que la UPTPC integre IA generativa en sus flujos de trabajo. Se invita a la comunidad academica y empresarial a registrarse en la plataforma, ejecutar los prompts propuestos y evaluar su impacto en la productividad institucional.</p>
+              <a href="notebooklm.html" class="btn btn-light"><i class="bi bi-arrow-right me-1"></i> Continuar con: NotebookLM</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="ai-studio.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> AI Studio</a>
+          <a href="notebooklm.html" class="btn btn-primary">NotebookLM <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>

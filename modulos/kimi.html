@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimi | Wiki IA UPTPC</title>
+  <meta name="description" content="El Copiloto de Lectura Profunda de Moonshot AI - Moonshot AI. Modulo del taller de Transformacion Digital Empresarial mediante IA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="introduccion.html"><i class="bi bi-book me-1"></i>Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-bold" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Kimi</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero del modulo -->
+  <header class="border-bottom" style="background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-2 text-center text-md-start">
+          <img src="../assets/logos/kimi.svg" alt="Kimi" height="96" />
+        </div>
+        <div class="col-md-7">
+          <span class="badge text-bg-primary rounded-pill mb-2">Frontend</span>
+          <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">Kimi</h1>
+          <p class="text-secondary mb-0">El Copiloto de Lectura Profunda de Moonshot AI</p>
+          <p class="small text-secondary mb-0 mt-1"><i class="bi bi-building me-1"></i>Moonshot AI</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button id="btnExpandAll" class="btn btn-outline-primary btn-sm" type="button">
+            <i class="bi bi-chevron-double-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> Secciones
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#introduccion">#1 Introduccion</a>
+              <a class="nav-link link-secondary" href="#origen">#2 Origen y evolucion</a>
+              <a class="nav-link link-secondary" href="#caracteristicas">#3 Caracteristicas</a>
+              <a class="nav-link link-secondary" href="#como-usa">#4 Como se utiliza</a>
+              <a class="nav-link link-secondary" href="#casos">#5 Casos de uso</a>
+              <a class="nav-link link-secondary" href="#ventajas">#6 Ventajas clave</a>
+              <a class="nav-link link-secondary" href="#prompts">#7 Prompts listos</a>
+              <a class="nav-link link-secondary" href="#conclusion">#8 Conclusion</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3 text-center">
+            <div class="card-body">
+              <img src="../assets/logos/kimi.svg" alt="Kimi" height="64" class="mb-2" />
+              <p class="small text-secondary mb-0">Kimi es un asistente de IA desarrollado por Moonshot AI que actua como un "copiloto de lectura y pensamiento profundo". Su memoria de trabajo masiva le permite leer libros enteros en segundos.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <main class="col-lg-9">
+
+        <div class="alert alert-primary d-flex align-items-start gap-2">
+          <i class="bi bi-stars fs-5"></i>
+          <div>Kimi es un asistente de IA desarrollado por Moonshot AI que actua como un "copiloto de lectura y pensamiento profundo". Su memoria de trabajo masiva le permite leer libros enteros en segundos.</div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="introduccion" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Introduccion y Concepto
+          </h2>
+          <p><strong>Que es Kimi:</strong> En terminos sencillos, Kimi es un asistente de inteligencia artificial disenado para actuar como un "copiloto de lectura y pensamiento profundo". A diferencia de los chatbots convencionales que olvidan el inicio de la conversacion al cabo de unos minutos, Kimi destaca por poseer una memoria de trabajo excepcionalmente masiva. Imagina tener un consultor academico digital que puede leer libros enteros, extensas colecciones de articulos de investigacion o codigos de programacion completos en segundos, para luego explicar, resumir o debilitar analisis criticos sobre ellos con total precision.</p><p><strong>Que se hace con ella:</strong> Originalmente Kimi fue concebida para atender las necesidades de los trabajadores del conocimiento, investigadores academicos, analistas de datos y desarrolladores de software. Su diseno modular le permite operar de forma transversal en diversos escenarios reales, desde la investigacion academica y literaria hasta la ingenieria de software y la productividad corporativa.</p>
+        </section>
+
+        <!-- 2. Origen -->
+        <section id="origen" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Origen y Evolucion
+          </h2>
+          <p>Kimi fue creada por Moonshot AI, una startup de base tecnologica fundada en Pekin en marzo de 2023 por el cientifico de la computacion Yang Zhilin, reconocido investigador en el procesamiento del lenguaje natural (NLP) y coautor de importantes arquitecturas de transformers.</p><p>Moonshot AI se consolido rapidamente como una de las firmas "unicornio" de la inteligencia artificial gracias a su enfoque propietario en el escalado de ventanas de contexto largo y la eficiencia de sus modelos basados en arquitecturas de Mezcla de Expertos (MoE - Mixture of Experts), logrando optimizar el procesamiento computacional de tareas logicas y deductivas de alto nivel.</p>
+        </section>
+
+        <!-- 3. Caracteristicas -->
+        <section id="caracteristicas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Caracteristicas Tecnicas
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">1</span>
+                <h6 class="fw-bold mb-0">Ventana de Contexto Ultra Larga</h6>
+              </div>
+              <p class="text-secondary small mb-0">Capacidad nativa para procesar cientos de miles de tokens de informacion simultaneamente, lo que equivale a la lectura integrada de mega-documentos sin fragmentar el texto.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">2</span>
+                <h6 class="fw-bold mb-0">Procesamiento Multimodal Nativo</h6>
+              </div>
+              <p class="text-secondary small mb-0">Habilidad para interpretar flujos visuales detallados (imagenes y videos) sin preprocesamiento, abstrayendo componentes logicos complejos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">3</span>
+                <h6 class="fw-bold mb-0">Arquitectura Eficiente (Kimi K2)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Implementacion del modelo Kimi K2 y sus variantes, que integran hasta 1 billon de parametros en total, pero activando dinamicamente solo una fraccion por cada token de entrada para garantizar altas velocidades de respuesta.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">4</span>
+                <h6 class="fw-bold mb-0">Agent Mode / Swarm</h6>
+              </div>
+              <p class="text-secondary small mb-0">Orquesta sub-agentes en paralelo y ejecuta multiples llamadas a herramientas externas (busquedas web, compiladores) sin perder el objetivo inicial. Ideal para automatizacion compleja.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 4. Como se utiliza -->
+        <section id="como-usa" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Como se Utiliza
+          </h2>
+          <p>La interaccion con Kimi se adapta a la naturaleza del problema mediante diferentes modalidades integradas en su ecosistema web y de escritorio. <strong>Instant Mode</strong>: respuestas inmediatas omitiendo las trazas internas de razonamiento, ideal para tareas mecanicas rapidas.</p><p><strong>Thinking Mode</strong>: despliega una "cadena de pensamiento" (Chain-of-Thought) explicita e intercalada, resuelve problemas matematicos y logicos de nivel doctoral. <strong>Agent Mode / Swarm</strong>: orquesta sub-agentes en paralelo y ejecuta multiples llamadas a herramientas externas.</p><p>Guia de interaccion: 1) Acceda a la plataforma oficial via web (kimi.com) o descargue la app movil. 2) Cargue los archivos de referencia masivos (PDFs, bases de datos, capturas de video). 3) Configure el prompt con rol, restricciones y formato. 4) Revise los resultados en la seccion de previsualizacion interactiva de Kimi Work.</p>
+        </section>
+
+        <!-- 5. Casos de uso -->
+        <section id="casos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Casos de Uso Especificos
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-code text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Investigacion Academica y Literaria</h6>
+              </div>
+              <p class="text-secondary small mb-0">Analisis exhaustivo de papers cientificos, tesis, monografias y libros completos, extrayendo metodologias o contrastando hipotesis con total precision bibliografica.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-graph-up text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Ingenieria de Software y Programacion</h6>
+              </div>
+              <p class="text-secondary small mb-0">Revision de repositorios complejos de codigo, deteccion de fallas (bugs), generacion de scripts completos en multiples lenguajes e incluso traduccion de interfaces logicas a partir de videos (video-to-code).</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Productividad Corporativa (Kimi Work)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Creacion automatizada de presentaciones (Slides), generacion y estructuracion de documentos de texto complejos (Docs), y diseno de modelos financieros u hojas de calculo interactivas (Sheets).</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 6. Ventajas -->
+        <section id="ventajas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Ventajas Clave
+          </h2>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr><th>Eje de Analisis</th><th>Ventaja Estructural</th></tr>
+              </thead>
+              <tbody>
+                
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Estabilidad en Horizontes Largos</td>
+            <td class="text-secondary">Puede realizar cientos de llamadas consecutivas a herramientas de navegacion o software sin sufrir degradacion del contexto original ni alucinaciones acumulativas.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Gestion de Archivos Masivos</td>
+            <td class="text-secondary">Resuelve el problema comun de las IA comerciales que rechazan libros extensos por limites de memoria, permitiendo cargar multiples documentos de gran tamano en una sola sesion.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Deep Research Autonomo</td>
+            <td class="text-secondary">Sustituye horas de navegacion manual realizando busquedas paralelas, sintetizando fuentes contrapuestas y estructurando informes formales con rigor metodologico.</td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info">
+            <strong><i class="bi bi-bullseye me-1"></i>Campos de aplicacion principales:</strong>
+            <p class="mb-0">Investigacion academica y literaria, ingenieria de software y revision de repositorios complejos, productividad corporativa (presentaciones, documentos, hojas de calculo), revision sistematica de literatura y deep research autonomo.</p>
+          </div>
+        </section>
+
+        <!-- 7. Prompts -->
+        <section id="prompts" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Prompts Listos para Aplicar
+          </h2>
+          <p class="text-secondary">Haga clic en <em>Copiar prompt</em> y pegue el texto en la consola de Kimi para obtener resultados inmediatos.</p>
+          
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 1</span>
+              <strong>Analisis Exhaustivo de Documento Academico</strong>
+              <small class="text-secondary d-block">Carga un PDF largo y solicita revision metodologica.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-1">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-1" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un revisor academico de alto nivel. Analiza el documento PDF adjunto, identifica las tres principales debilidades metodologicas de la investigacion y elabora una tabla comparativa con las soluciones sugeridas basandote estrictamente en el marco teorico del archivo. Concluye con una recomendacion de aceptacion o rechazo para publicacion, justificada en al menos tres criterios de rigor cientifico.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 2</span>
+              <strong>Deep Research y Sintesis (Agent Mode)</strong>
+              <small class="text-secondary d-block">Activa el modo Deep Research.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-2">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-2" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Activa el modo de investigacion profunda (Deep Research). Realiza un rastreo web exhaustivo sobre los ultimos avances en microcontroladores con arquitectura RISC-V en el presente ano. Diseña un informe estructurado con secciones de introduccion, caracteristicas tecnicas, aplicaciones industriales y una seccion de conclusiones formales. Incluye al menos 10 referencias verificables con enlaces URL.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 3</span>
+              <strong>Refactorizacion y Depuracion de Codigo</strong>
+              <small class="text-secondary d-block">Para repositorios extensos.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-3">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-3" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un ingeniero de software principal en sistemas embebidos. Analiza el siguiente repositorio de codigo en C++ para el protocolo de red local. Identifica posibles fugas de memoria o cuellos de botella logicos, y reescribe las funciones criticas implementando comentarios educativos en linea. Entrega al final un documento tecnico con: a) lista de bugs encontrados, b) codigo refactorizado y c) metricas de mejora estimadas: [Insertar codigo aqui]</pre>
+          </div>
+        </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-8-circle-fill text-primary me-2"></i>Conclusion
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4">
+              <h5 class="fw-bold"><i class="bi bi-flag-fill me-1"></i> Llamado a la accion</h5>
+              <p class="mb-3">Kimi representa una oportunidad estrategica para que la UPTPC integre IA generativa en sus flujos de trabajo. Se invita a la comunidad academica y empresarial a registrarse en la plataforma, ejecutar los prompts propuestos y evaluar su impacto en la productividad institucional.</p>
+              <a href="conclusion.html" class="btn btn-light"><i class="bi bi-arrow-right me-1"></i> Continuar con: Conclusion</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="deepseek.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> DeepSeek</a>
+          <a href="conclusion.html" class="btn btn-primary">Conclusion <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>

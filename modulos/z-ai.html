@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z.AI | Wiki IA UPTPC</title>
+  <meta name="description" content="El Ecosistema Agéntico de Tsinghua - Zhipu AI (Tsinghua University). Modulo del taller de Transformacion Digital Empresarial mediante IA." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body class="bg-white">
+
+  <div class="progress position-fixed top-0 start-0 w-100 rounded-0" style="height:4px;z-index:1035;">
+    <div id="scrollProgress" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width:0%"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top" style="top:4px;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../assets/logos/logo-uptpc.png" alt="UPTPC" height="40" />
+        <span class="badge bg-primary rounded-pill fw-semibold">Wiki IA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="introduccion.html"><i class="bi bi-book me-1"></i>Introduccion</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active fw-bold" href="#" data-bs-toggle="dropdown">Modulos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="z-ai.html">Z.AI</a></li>
+              <li><a class="dropdown-item" href="ai-studio.html">Google AI Studio</a></li>
+              <li><a class="dropdown-item" href="gemini.html">Gemini</a></li>
+              <li><a class="dropdown-item" href="notebooklm.html">NotebookLM</a></li>
+              <li><a class="dropdown-item" href="qwen.html">Qwen</a></li>
+              <li><a class="dropdown-item" href="deepseek.html">DeepSeek</a></li>
+              <li><a class="dropdown-item" href="kimi.html">Kimi</a></li>
+              <li><hr class="dropdown-divider"/></li>
+              <li><a class="dropdown-item" href="conclusion.html">Comparativa y Conclusion</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button id="btnReading" class="btn btn-sm btn-outline-primary" type="button"></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Migas -->
+  <div class="bg-light border-bottom">
+    <div class="container py-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a class="text-decoration-none" href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Z.AI</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero del modulo -->
+  <header class="border-bottom" style="background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);">
+    <div class="container py-4">
+      <div class="row align-items-center g-3">
+        <div class="col-md-2 text-center text-md-start">
+          <img src="../assets/logos/z-ai.svg" alt="Z.AI" height="96" />
+        </div>
+        <div class="col-md-7">
+          <span class="badge text-bg-primary rounded-pill mb-2">Open Source</span>
+          <h1 class="h2 fw-bold mb-1" style="color:#0a2a6c;">Z.AI</h1>
+          <p class="text-secondary mb-0">El Ecosistema Agéntico de Tsinghua</p>
+          <p class="small text-secondary mb-0 mt-1"><i class="bi bi-building me-1"></i>Zhipu AI (Tsinghua University)</p>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <button id="btnExpandAll" class="btn btn-outline-primary btn-sm" type="button">
+            <i class="bi bi-chevron-double-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="container py-4">
+    <div class="row g-4">
+      <!-- Sidebar -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="position-sticky" style="top:90px;">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">
+              <i class="bi bi-list-ul me-1"></i> Secciones
+            </div>
+            <nav id="sidebarNav" class="nav flex-column p-3">
+              <a class="nav-link link-secondary" href="#introduccion">#1 Introduccion</a>
+              <a class="nav-link link-secondary" href="#origen">#2 Origen y evolucion</a>
+              <a class="nav-link link-secondary" href="#caracteristicas">#3 Caracteristicas</a>
+              <a class="nav-link link-secondary" href="#como-usa">#4 Como se utiliza</a>
+              <a class="nav-link link-secondary" href="#casos">#5 Casos de uso</a>
+              <a class="nav-link link-secondary" href="#ventajas">#6 Ventajas clave</a>
+              <a class="nav-link link-secondary" href="#prompts">#7 Prompts listos</a>
+              <a class="nav-link link-secondary" href="#conclusion">#8 Conclusion</a>
+            </nav>
+          </div>
+          <div class="card border-0 shadow-sm mt-3 text-center">
+            <div class="card-body">
+              <img src="../assets/logos/z-ai.svg" alt="Z.AI" height="64" class="mb-2" />
+              <p class="small text-secondary mb-0">Z.ai es la suite avanzada de IA generativa desarrollada originalmente como Zhipu AI. Reconocida como la "OpenAI de China", lidera la transicion desde los modelos conversacionales pasivos hacia sistemas con autonomía ejecutiva de largo horizonte.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido -->
+      <main class="col-lg-9">
+
+        <div class="alert alert-primary d-flex align-items-start gap-2">
+          <i class="bi bi-stars fs-5"></i>
+          <div>Z.ai es la suite avanzada de IA generativa desarrollada originalmente como Zhipu AI. Reconocida como la "OpenAI de China", lidera la transicion desde los modelos conversacionales pasivos hacia sistemas con autonomía ejecutiva de largo horizonte.</div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="introduccion" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-1-circle-fill text-primary me-2"></i>Introduccion y Concepto
+          </h2>
+          <p><strong>Que es Z.ai:</strong> En terminos sencillos, atractivos y bajo una vision de ingenieria de frontera, Z.ai es una suite avanzada de inteligencia artificial generativa y un ecosistema de modelos fundacionales desarrollado originalmente bajo la identidad de Zhipu AI. En el ambito tecnologico global, es ampliamente reconocida como la "OpenAI de China". Este paralelismo institucional no es casual: Z.ai ha demostrado una capacidad sin precedentes para igualar e incluso superar el rendimiento de las arquitecturas occidentales en tareas de razonamiento logico, codificacion y comprension multimodal masiva, operando con un nivel de eficiencia de computo optimo.</p><p><strong>Que se hace con ella:</strong> Su proposito principal en el ecosistema actual de los Modelos de Lenguaje de Gran Tamano (LLM) es proveer un entorno unificado para la automatizacion cognitiva compleja. La suite esta orientada a la aceleracion de tareas de ingenieria de software multiplataforma, la extraccion inteligente de datos no estructurados en investigaciones de gran escala, la traduccion de alta precision y la generacion automatizada de recursos profesionales y academicos, actuando como un motor agentico que ejecuta flujos de trabajo autonomos de larga duracion.</p>
+        </section>
+
+        <!-- 2. Origen -->
+        <section id="origen" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-2-circle-fill text-primary me-2"></i>Origen y Evolucion
+          </h2>
+          <p>La genesis de Z.ai se situa en el ano 2019 dentro de los laboratorios de la prestigiosa Universidad de Tsinghua en Pekin, frecuentemente denominada el "MIT de Asia". Nacida como una spin-off academica impulsada por destacados cientificos de la computacion del grupo de transferencia tecnologica de la universidad, la organizacion combino desde su origen el rigor investigativo de las ciencias de la computacion con una agresiva vision de desarrollo comercial.</p><p>Con el paso de los anos, el proyecto logro una solida independencia corporativa, expandiendo su infraestructura y consolidando millonarias rondas de inversion que la catapultaron a su salida a bolsa (IPO), hito que coincidio con su rebranding oficial y definitivo a la marca global Z.ai.</p><p>Un factor determinante en el posicionamiento de Z.ai ha sido su inquebrantable filosofia de codigo abierto (open-source). A diferencia de otras corporaciones globales que restringen el acceso a sus arquitecturas logicas bajo contratos cerrados, Z.ai ha liberado historicamente los pesos y codigos de sus familias de modelos bajo licencias de codigo abierto altamente permisivas, incluyendo la licencia MIT. Esta estrategia ha democratizado el acceso a la inteligencia artificial de frontera, permitiendo a instituciones universitarias, desarrolladores independientes y departamentos de TI ejecutar modelos masivos de manera local y soberana en sus propios servidores.</p>
+        </section>
+
+        <!-- 3. Caracteristicas -->
+        <section id="caracteristicas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-3-circle-fill text-primary me-2"></i>Caracteristicas Tecnicas
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">1</span>
+                <h6 class="fw-bold mb-0">Familia GLM (General Language Model)</h6>
+              </div>
+              <p class="text-secondary small mb-0">El nucleo algoritmico y motor de inferencia que impulsa a Z.ai es la arquitectura de Modelos de Lenguaje General (GLM). A diferencia de las arquitecturas de transformers tradicionales, el diseno propietario de GLM optimiza los procesos de preentrenamiento mediante tareas de autoregresion de llenado de espacios en blanco (blank-filling). Las versiones de vanguardia como GLM-5 y GLM-5.2 integran una cantidad masiva de parametros optimizados mediante aprendizaje por refuerzo.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">2</span>
+                <h6 class="fw-bold mb-0">Ventana de Contexto Masiva</h6>
+              </div>
+              <p class="text-secondary small mb-0">Capacidad nativa para procesar de manera fluida hasta 1 millon de tokens en una sola iteracion de chat. Esto permite la ingestion completa de proyectos de software enteros compuestos por cientos de archivos de codigo, historiales clinicos masivos o bases de datos gigantescas sin sufrir degradacion del contexto original ni perdida de atencion en los datos perifericos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">3</span>
+                <h6 class="fw-bold mb-0">Capacidad Agentica Autonoma (Long-Horizon Tasks)</h6>
+              </div>
+              <p class="text-secondary small mb-0">Representa el verdadero salto cualitativo de Z.ai. Los modelos no solo responden consultas puntuales, sino que operan como agentes autonomos integrados capaces de realizar planificacion de tareas de larga duracion. El sistema puede recibir un objetivo complejo y trabajar de manera independiente por horas, ejecutando llamadas a herramientas externas (APIs, navegadores web, compiladores), evaluando resultados intermedios y autocorrigiendose hasta alcanzar la meta establecida.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-start gap-2 mb-2">
+                <span class="badge bg-primary rounded-pill">4</span>
+                <h6 class="fw-bold mb-0">Multimodalidad Nativa de Frontera</h6>
+              </div>
+              <p class="text-secondary small mb-0">Procesamiento unificado de datos multimedia (texto, imagen, video y voz en tiempo real). Destacan sus modelos visuales y de video especializados como la serie Ying, que permiten al modelo "ver", interpretar esquemas de ingenieria complejos o analizar flujos de video continuo, abstrayendo componentes logicos sin requerir preprocesamiento sintactico.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 4. Como se utiliza -->
+        <section id="como-usa" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-4-circle-fill text-primary me-2"></i>Como se Utiliza
+          </h2>
+          <p>El ecosistema ofrece dos canales de acceso claramente definidos. Para el usuario general y corporativo, provee una interfaz web intuitiva equipada con herramientas nativas de productividad, como el Asistente de Disapositivas/Posters de IA y su Chat interactivo.</p><p>Para los ingenieros de sistemas y cientificos de datos, Z.ai dispone de una robusta plataforma de desarrollo mediante APIs de inferencia de muy baja latencia, cuyos costos son radicalmente inferiores al estandar occidental, facilitando la integracion industrial a gran escala.</p>
+        </section>
+
+        <!-- 5. Casos de uso -->
+        <section id="casos" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-5-circle-fill text-primary me-2"></i>Casos de Uso Especificos
+          </h2>
+          <div class="row g-3">
+            
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-code text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Ingenieria de Proyectos de Software Completos</h6>
+              </div>
+              <p class="text-secondary small mb-0">Un desarrollador puede suministrar la estructura completa de un repositorio de codigo antiguo que requiere ser migrado de lenguaje o actualizado. Gracias a sus capacidades agenticas, el modelo analiza las dependencias, planifica la refactorizacion modulo por modulo, ejecuta pruebas de compilacion simuladas y entrega el proyecto funcional junto con la documentacion tecnica estructurada.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-graph-up text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Ingestion Cientifica de Datos Desestructurados</h6>
+              </div>
+              <p class="text-secondary small mb-0">Estudiantes de postgrado e investigadores que trabajan con miles de documentos heterogeneos (bitacoras tecnicas, archivos CSV fragmentados, transcripciones de audio o reportes en PDF) pueden cargar el conjunto masivo directamente en la memoria activa del chat. Z.ai procesa el volumen y extrae tablas limpias, resumenes metodologicos y matrices de consistencia de forma automatizada.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-file-earmark-text text-primary fs-4"></i>
+                <h6 class="fw-bold mb-0">Automatizacion Corporativa de Presentaciones Tecnicas</h6>
+              </div>
+              <p class="text-secondary small mb-0">Profesionales de proyectos y administradores utilizan las herramientas nativas de generacion visual de Z.ai para suministrar informes extensos de rendimiento operativo. El asistente interpreta el texto base y genera de forma autonoma diapositivas profesionales, mapas conceptuales y posters listos para su exposicion institucional.</p>
+            </div>
+          </div>
+        </div>
+          </div>
+        </section>
+
+        <!-- 6. Ventajas -->
+        <section id="ventajas" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-6-circle-fill text-primary me-2"></i>Ventajas Clave
+          </h2>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr><th>Eje de Analisis</th><th>Ventaja Estructural</th></tr>
+              </thead>
+              <tbody>
+                
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Autonomia Agentica Superior</td>
+            <td class="text-secondary">Su capacidad para gestionar tareas de largo horizonte permite delegar flujos de trabajo extensos y ramificados sin requerir supervision humana constante en cada paso logico intermedio.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Optimizacion de Recursos y Costos</td>
+            <td class="text-secondary">El preentrenamiento propietario bajo el marco GLM disminuye los requisitos computacionales de la inferencia por token, traduciendose en APIs significativamente mas economicas y veloces para el desarrollo de software.</td>
+          </tr>
+          <tr>
+            <td class="fw-semibold text-primary" style="width:30%;">Transparencia Metodologica</td>
+            <td class="text-secondary">Su naturaleza de codigo abierto en multiples modelos clave mitiga el problema de la "caja negra", posibilitando auditorias profundas de los algoritmos y garantizando la soberania de los datos a nivel institucional.</td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info">
+            <strong><i class="bi bi-bullseye me-1"></i>Campos de aplicacion principales:</strong>
+            <p class="mb-0">Ingenieria de sistemas y desarrollo de software multiplataforma, analisis e investigacion cientifica sobre macrodatos (Big Data), diseno de sistemas inteligentes de inteligencia de negocio global (Business Intelligence) y despliegue de asistentes automatizados en el sector de la educacion tecnica avanzada (STEM).</p>
+          </div>
+        </section>
+
+        <!-- 7. Prompts -->
+        <section id="prompts" class="mb-5">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-7-circle-fill text-primary me-2"></i>Prompts Listos para Aplicar
+          </h2>
+          <p class="text-secondary">Haga clic en <em>Copiar prompt</em> y pegue el texto en la consola de Z.AI para obtener resultados inmediatos.</p>
+          
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 1</span>
+              <strong>Despliegue de Flujo Agentico Autonomo en Programacion</strong>
+              <small class="text-secondary d-block">Para tareas de larga duracion.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-1">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-1" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Ingeniero Principal de Sistemas y Agente Autonomo de Desarrollo de Software. Tu objetivo final es migrar de forma integra un script antiguo de gestion de redes escrito en Python 2 hacia una arquitectura moderna, limpia y asincrona en Python 3 utilizando la libreria asyncio. Planifica el flujo de trabajo en pasos logicos explicitos, ejecuta de forma simulada la deteccion de funciones obsoletas, reescribe los bloques de conexion de sockets para garantizar concurrencia y genera de forma autonoma el manejo de excepciones tecnico. No te detengas ante errores de sintaxis intermedios; autocraticame el codigo resultante y optimizalo de forma iterativa hasta entregar el script definitivo: [Insertar codigo fuente aqui].</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 2</span>
+              <strong>Procesamiento Analitico y Estructuracion de Macrodatos</strong>
+              <small class="text-secondary d-block">Aprovechando la ventana de contexto de 1M de tokens.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-2">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-2" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Cientifico de Datos Senior y Analista de Sistemas de Informacion. He cargado en esta sesion de chat una bitacora masiva de eventos no estructurados proveniente de los enrutadores principales de la institucion academica. Procesa de manera exhaustiva todo el contexto suministrado, identifica los patrones repetitivos de fallas de red, clasifica las alertas bajo un criterio de severidad (CRITICO / ADVERTENCIA / INFORMATIVO) y genera una tabla estructurada limpia que resuma los hallazgos principales, correlacionando el codigo de error con el modulo de hardware afectado.</pre>
+          </div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <div>
+              <span class="badge bg-primary me-2">Prompt 3</span>
+              <strong>Sintesis Conceptual y Deconstruccion de Casos de Estudio</strong>
+              <small class="text-secondary d-block">Para investigacion y consultoria de negocio.</small>
+            </div>
+            <button class="btn btn-sm btn-outline-primary" data-copy="#prompt-3">
+              <i class="bi bi-clipboard"></i> <span class="ms-1">Copiar prompt</span>
+            </button>
+          </div>
+          <div class="card-body bg-light">
+            <pre id="prompt-3" class="mb-0 small text-dark" style="white-space:pre-wrap;word-wrap:break-word;font-family:inherit;">Actua como un Investigador Academico y Consultor de Inteligencia de Negocio. Realiza una deconstruccion analitica y critica del caso de estudio provisto sobre el despliegue de infraestructura de red. Estructura tu respuesta en cuatro secciones: 1) Diagnostico tecnico inicial, 2) Fortalezas y debilidades del despliegue, 3) Riesgos latentes de seguridad y 4) Recomendaciones de mejora con priorizacion estrategica. Cita textualmente los fragmentos relevantes del documento fuente.</pre>
+          </div>
+        </div>
+        </section>
+
+        <!-- 8. Conclusion -->
+        <section id="conclusion" class="mb-4">
+          <h2 class="h4 fw-bold border-bottom pb-2 mb-3" style="color:#0a2a6c;">
+            <i class="bi bi-8-circle-fill text-primary me-2"></i>Conclusion
+          </h2>
+          <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body p-4">
+              <h5 class="fw-bold"><i class="bi bi-flag-fill me-1"></i> Llamado a la accion</h5>
+              <p class="mb-3">Z.AI representa una oportunidad estrategica para que la UPTPC integre IA generativa en sus flujos de trabajo. Se invita a la comunidad academica y empresarial a registrarse en la plataforma, ejecutar los prompts propuestos y evaluar su impacto en la productividad institucional.</p>
+              <a href="ai-studio.html" class="btn btn-light"><i class="bi bi-arrow-right me-1"></i> Continuar con: Google AI Studio</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navegacion entre modulos -->
+        <nav class="d-flex justify-content-between mt-4 pt-3 border-top" aria-label="Navegacion entre modulos">
+          <a href="../index.html" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-1"></i> Inicio</a>
+          <a href="ai-studio.html" class="btn btn-primary">Google AI Studio <i class="bi bi-arrow-right ms-1"></i></a>
+        </nav>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <button id="btnTop" class="btn btn-primary rounded-circle shadow" hidden
+    style="position:fixed;bottom:24px;right:24px;width:52px;height:52px;z-index:1030;transition:opacity .3s;opacity:0;">
+    <i class="bi bi-arrow-up fs-5"></i>
+  </button>
+
+  <div id="toastHost" class="position-fixed bottom-0 end-0 p-3" style="z-index:1090;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/wiki.js"></script>
+</body>
+</html>
